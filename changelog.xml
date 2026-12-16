@@ -3,6 +3,35 @@
     <changelog>
         <element>pkg_devartutils</element>
         <type>package</type>
+        <version>1.3.6</version>
+        <addition>
+            <item>Unique timestamped .htaccess backups before root-file saves (rolling retention of 5, no same-second overwrite)</item>
+            <item>SQL update marker 1.3.6.sql so Maintenance Database matches the manifest version</item>
+        </addition>
+        <change>
+            <item>Administrator form/JS actions use absolute administrator URLs so custom admin entry paths without index.php still post to the backend</item>
+            <item>Diagnostics live probes trust only configured live_site (subdirectory path preserved) and/or Cloudflare purge host; never the request Host header; notice when no trusted base; no redirect follow; URL/port cap; POST + CSRF</item>
+            <item>GZIP CSRF re-scan uses size bounds and fails closed to no-store when the body cannot be inspected</item>
+            <item>Package update no longer re-enables plugins that an administrator disabled</item>
+            <item>Batch stub/category loading for auto-clean onContentChangeState; PurgeLog cleanup once per request; ParamsHelper request memo</item>
+            <item>DatabaseInterface DI lookups, getInput/getLanguage J7 prep, strict_types on com_devartutils admin src, and createQuery() instead of deprecated getQuery(true)</item>
+        </change>
+        <fix>
+            <item>Settings warns when stored Cloudflare credentials cannot be decrypted after site path/secret changes</item>
+        </fix>
+        <security>
+            <item>Diagnostics probe allowlist no longer derives trusted hosts from the incoming HTTP Host header</item>
+            <item>GZIP CSRF inspection fails closed (no-store) for oversize compressed bodies and when gzdecode is unavailable</item>
+        </security>
+        <note>
+            <item>Requires Joomla 6.0+ and PHP 8.3+</item>
+            <item>Install or update using the full pkg_devartutils package only</item>
+        </note>
+    </changelog>
+
+    <changelog>
+        <element>pkg_devartutils</element>
+        <type>package</type>
         <version>1.3.5</version>
         <addition>
             <item>Administrator dashboard hubs for GitHub, JED and Demo (open in a new browser tab)</item>

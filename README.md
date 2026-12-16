@@ -4,7 +4,7 @@ Joomla 6 administrator suite for cache control, Cloudflare integration, Google A
 
 ![Joomla](https://img.shields.io/badge/Joomla-6.x-blue)
 ![PHP](https://img.shields.io/badge/PHP-8.3%2B-green)
-![Release](https://img.shields.io/badge/Version-1.3.5-orange)
+![Release](https://img.shields.io/badge/Version-1.3.6-orange)
 ![License](https://img.shields.io/badge/License-GPL--3.0--or--later-red)
 
 ---
@@ -30,18 +30,18 @@ https://github.com/devartgr/devart-utils
 
 ---
 
-## Version 1.3.5
+## Version 1.3.6
 
-DevArt Utils 1.3.5 is the current public release for Joomla 6 / PHP 8.3+.
+DevArt Utils 1.3.6 is the current public release for Joomla 6 / PHP 8.3+.
 
-### Version 1.3.5 Highlights
+### Version 1.3.6 Highlights
 
-- First-party code licensed under GNU GPL version 3 or later (`GPL-3.0-or-later`)
-- Full GPL-3.0 license text in the package ZIP and every inner extension ZIP
-- Administrator dashboard hubs for GitHub, JED and Demo
-- Short note inviting JED ratings and a GitHub star
-- GitHub repository and update/changelog URLs renamed to `devart-utils`
-- Installer migrates the package update site to the new GitHub URL
+- Absolute admin form/JS URLs for custom administrator entry paths
+- Diagnostics live probes limited to configured `live_site` (subdir path kept) / purge host only
+- Suite-wide `$db->createQuery()` instead of deprecated `getQuery(true)`
+- GZIP CSRF re-scan fail-closed when a compressed body cannot be inspected
+- Package update keeps deliberately disabled plugins disabled
+- Batched auto-clean queries; unique `.htaccess` backups (keep 5)
 
 See `CHANGELOG.md` for the full public changelog.
 
