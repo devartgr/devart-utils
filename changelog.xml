@@ -3,6 +3,23 @@
     <changelog>
         <element>pkg_devartutils</element>
         <type>package</type>
+        <version>1.4.1</version>
+        <change>
+            <item>The shared DevArt AI library uses product-neutral message keys; Utils maps those keys for Test connection, Refresh models and Explain findings</item>
+            <item>The shared AI library has its own recorded version; a newer library upgrades on install and an older package does not downgrade a newer installed library</item>
+            <item>Utils uninstall keeps libraries/devartai when another installed DevArt product still needs it</item>
+            <item>Shared library install and uninstall stop when the installed version or another product dependency cannot be verified</item>
+            <item>If the shared AI library is missing, Utils Settings continue and only AI actions stay unavailable</item>
+        </change>
+        <note>
+            <item>Requires Joomla 6.0+ and PHP 8.3+</item>
+            <item>Install or update using the full pkg_devartutils package only</item>
+            <item>Other DevArt products must vendor only the verified built lib_devartai.zip</item>
+        </note>
+    </changelog>
+    <changelog>
+        <element>pkg_devartutils</element>
+        <type>package</type>
         <version>1.4.0</version>
         <addition>
             <item>Read-only Cloudflare Security, Google Analytics Traffic, Search Console and combined analysis, with stored snapshots, bars and separate permissions</item>

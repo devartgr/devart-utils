@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.4.1 — 2026-12-28
+
+### Shared AI library
+
+- `lib_devartai` is product-neutral. Public connection messages use `LIB_DEVARTAI_*` keys. Utils maps those keys so Test connection, Refresh models and Explain findings keep the existing Utils messages.
+- The library does not read Utils settings, Utils tables or Utils classes. Utils keeps its own provider, model, key, daily limit and usage ledger.
+- The library has its own recorded version. The Utils package records the shipped library version. A newer library upgrades on install. An older package does not downgrade a newer installed library.
+- Utils uninstall keeps `libraries/devartai` when another installed DevArt product still needs it, and removes the library only when no remaining installed DevArt product needs it.
+- Shared library install and uninstall fail closed when the installed version or another product dependency cannot be verified.
+- The verified library artifact ships `SharedLibraryGuard.php`. Consuming packages mark `devartai-consumer` and load that guard.
+- If the library is missing, Utils Settings and the rest of the product continue, and only AI actions stay unavailable.
+- Completion can request plain text or a lower token limit. Utils Explain findings still requests JSON.
+- Other products must later vendor only the verified built `lib_devartai.zip`, not Utils `source/`. See `docs/lib-devartai-integration.md`.
+- Joomla 6 remains the supported platform. This release does not claim Joomla 7 support.
+
 ## 1.4.0 — 2026-12-28
 
 This release contains every suite change after the published 1.3.6 package.

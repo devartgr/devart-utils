@@ -4,7 +4,7 @@ Joomla 6 administrator suite for cache control, Cloudflare integration, Google A
 
 ![Joomla](https://img.shields.io/badge/Joomla-6.x-blue)
 ![PHP](https://img.shields.io/badge/PHP-8.3%2B-green)
-![Release](https://img.shields.io/badge/Version-1.4.0-orange)
+![Release](https://img.shields.io/badge/Version-1.4.1-orange)
 ![License](https://img.shields.io/badge/License-GPL--3.0--or--later-red)
 
 ---
@@ -30,9 +30,13 @@ https://github.com/devartgr/devart-utils
 
 ---
 
+## Version 1.4.1
+
+DevArt Utils 1.4.1 prepares the shared `lib_devartai` library for other DevArt products. The library is product-neutral, keeps Joomla 6 support, records its own version, and is not removed on Utils uninstall while another installed DevArt product still needs it. Install and uninstall fail closed when the library state cannot be verified. Utils keeps its own AI settings, keys, daily limit and usage ledger. Integration rules are in `docs/lib-devartai-integration.md`.
+
 ## Version 1.4.0
 
-DevArt Utils 1.4.0 is the current public release for Joomla 6 / PHP 8.3+. It contains every suite change after the published 1.3.6 package.
+DevArt Utils 1.4.0 is the previous public release for Joomla 6 / PHP 8.3+. It contains every suite change after the published 1.3.6 package.
 
 ### AI Explain findings
 
