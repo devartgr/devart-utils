@@ -3,6 +3,48 @@
     <changelog>
         <element>pkg_devartutils</element>
         <type>package</type>
+        <version>1.4.0</version>
+        <addition>
+            <item>Read-only Cloudflare Security, Google Analytics Traffic, Search Console and combined analysis, with stored snapshots, bars and separate permissions</item>
+            <item>Optional AI connection for OpenAI, Anthropic, Gemini, Mistral, DeepSeek, Grok and Kimi, plus Explain findings on stored analysis snapshots</item>
+            <item>Orphan Images scan, quarantine, restore and confirmed permanent delete</item>
+            <item>Shared DevArt AI library for the provider connection</item>
+        </addition>
+        <change>
+            <item>core.manage is component entry only; analysis, settings, Cloudflare, rules, AI settings and Explain findings use separate permissions</item>
+            <item>On upgrade from 1.3.6, groups that already had core.manage keep dashboard, diagnostics, cache preview and Google Analytics realtime</item>
+            <item>Settings, Cloudflare tools, cache rules, analysis pages, AI settings and Explain findings must be granted explicitly</item>
+            <item>Explain findings sends stored cleaned findings and does not send the independent site name or host fields</item>
+            <item>Stored Search Console page URLs and the Cloudflare zone name can still identify the site; query text is sent only when query storage is on</item>
+            <item>Search Console query storage can be turned off, and analysis history can be cleared with a separate permission</item>
+            <item>Saving Joomla component Options updates permissions and keeps the stored suite component settings</item>
+            <item>Outbound HTTP uses the Joomla framework HTTP factory, an explicit User-Agent and Joomla proxy settings when a proxy is enabled</item>
+            <item>Administrator layouts and the cache rule form scripts no longer use Joomla APIs scheduled for removal in 7.0</item>
+        </change>
+        <fix>
+            <item>Unavailable analysis periods stay unavailable and are not treated as zero</item>
+            <item>A new AI explanation is rejected when a required field is incomplete, invalid or too long, and the previous valid explanation stays</item>
+            <item>Cache rule publish, unpublish, save and delete require Cache Rules permission</item>
+            <item>Clean Cache reports a failed cache-controller clean and keeps a hidden administrator URL working</item>
+            <item>Package uninstall removes the shared AI library by its installed name</item>
+        </fix>
+        <security>
+            <item>Existing no-cache, max-age=0, s-maxage=0 or Vary: Cookie responses fail closed to no-store</item>
+            <item>CSRF inspection exceptions fail closed to no-store</item>
+            <item>AI and Cloudflare secrets are not kept in the session after a failed Settings save</item>
+            <item>Failed AI provider calls are logged without the API key, prompt, response body or provider error message</item>
+            <item>robots.txt, ads.txt, .htaccess, Favicon install, Asset Repair and Orphan Images stay core.admin only</item>
+        </security>
+        <note>
+            <item>Requires Joomla 6.0+ and PHP 8.3+</item>
+            <item>Install or update using the full pkg_devartutils package only</item>
+            <item>This package contains every suite change after the published 1.3.6 release</item>
+            <item>After update, run Cloudflare, Traffic and Search analysis once to store a sourced snapshot</item>
+        </note>
+    </changelog>
+    <changelog>
+        <element>pkg_devartutils</element>
+        <type>package</type>
         <version>1.3.6</version>
         <addition>
             <item>Unique timestamped .htaccess backups before root-file saves (rolling retention of 5, no same-second overwrite)</item>

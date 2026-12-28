@@ -4,7 +4,7 @@ Joomla 6 administrator suite for cache control, Cloudflare integration, Google A
 
 ![Joomla](https://img.shields.io/badge/Joomla-6.x-blue)
 ![PHP](https://img.shields.io/badge/PHP-8.3%2B-green)
-![Release](https://img.shields.io/badge/Version-1.3.6-orange)
+![Release](https://img.shields.io/badge/Version-1.4.0-orange)
 ![License](https://img.shields.io/badge/License-GPL--3.0--or--later-red)
 
 ---
@@ -30,18 +30,15 @@ https://github.com/devartgr/devart-utils
 
 ---
 
-## Version 1.3.6
+## Version 1.4.0
 
-DevArt Utils 1.3.6 is the current public release for Joomla 6 / PHP 8.3+.
+DevArt Utils 1.4.0 is the current public release for Joomla 6 / PHP 8.3+. It contains every suite change after the published 1.3.6 package.
 
-### Version 1.3.6 Highlights
+### AI Explain findings
 
-- Absolute admin form/JS URLs for custom administrator entry paths
-- Diagnostics live probes limited to configured `live_site` (subdir path kept) / purge host only
-- Suite-wide `$db->createQuery()` instead of deprecated `getQuery(true)`
-- GZIP CSRF re-scan fail-closed when a compressed body cannot be inspected
-- Package update keeps deliberately disabled plugins disabled
-- Batched auto-clean queries; unique `.htaccess` backups (keep 5)
+Explain findings is optional and stays off until an administrator stores a provider API key. Supported providers are OpenAI, Anthropic, Gemini, Mistral, DeepSeek, Grok and Kimi. Opening an analysis page never calls a provider.
+
+When Explain findings is pressed, the request sends the stored cleaned analysis findings, security rule names and, when query storage is on, Search Console query text. It does not send the independent site name or host fields. Stored Search Console page URLs and the Cloudflare zone name can still identify the site. Rules still decide the analysis. AI only explains the stored findings.
 
 See `CHANGELOG.md` for the full public changelog.
 

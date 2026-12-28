@@ -1,5 +1,100 @@
 # Changelog
 
+## 1.4.0 — 2026-12-28
+
+This release contains every suite change after the published 1.3.6 package.
+
+### Upgrade notes
+
+- Install or update with the full `pkg_devartutils` package only.
+- Requires Joomla 6.0+ and PHP 8.3+.
+- `core.manage` is component entry only. On upgrade from 1.3.6, groups that already had `core.manage` keep dashboard, diagnostics, cache preview and Google Analytics realtime. Settings, Cloudflare tools, cache rules, analysis pages, AI settings and Explain findings must be granted explicitly.
+- After update, run Cloudflare Security analysis, Traffic analysis and Search analysis once to store a sourced snapshot.
+- After update, run Cloudflare Security analysis once more if the cache login card must be refreshed.
+
+### Analysis
+
+- Cloudflare Security analysis stores a read-only snapshot and does not change Cloudflare WAF, IP, country or cache rules.
+- Cloudflare Security analysis reports country and firewall-rule changes, treats complex cache expressions as review findings, and confirms login bypass only for documented cache-then-bypass rules, the configured cookie name, or `devart_cf_logged_in=1`. An exact `/administrator` path is not treated as administrator coverage.
+- Cloudflare Security analysis uses 24-hour GraphQL firewall totals when the zone plan allows it, and keeps the 200-event sample on Free zones. A failed or truncated sample is not used as a comparable baseline.
+- Google Analytics Traffic analysis stores a read-only snapshot with period totals, channel, country and device rows, landing pages, engagement, average session duration, the previous completed week, and a daily series in the property timezone.
+- Search Console analysis stores a read-only snapshot of clicks, impressions, CTR, average position, top searches, top pages and a daily series on Pacific finalized dates. Page URLs keep encoded reserved characters and drop only a real query string.
+- Combined analysis compares the latest stored Traffic, Search Console and Cloudflare snapshots, opens from the dashboard, and does not collect new remote data.
+- Analysis pages show bars from stored runs. A taller bar stays informational. Opening a page reads stored data and does not contact Cloudflare or Google.
+- Unavailable periods stay unavailable and are not treated as zero. A failed daily report leaves the chart empty. Stored runs without a source identity are not shown as the current result after a zone, property or site change.
+- Settings can stop storing Search Console query text. Turning that off also removes query text already stored. History is kept for a configurable number of days and at most 14 runs. Clear analysis history uses `devartutils.clearadvisorhistory`.
+- Analysis permissions are separate: `devartutils.cloudflareadvisor`, `devartutils.gaadvisor`, `devartutils.gscadvisor` and `devartutils.combinedadvisor`. Existing Cloudflare or Google Analytics tools permissions do not open those pages.
+
+### AI connection and Explain findings
+
+- Settings can store an OpenAI, Anthropic, Gemini, Mistral, DeepSeek, Grok or Kimi API key. The AI connection stays off by default. Kimi uses `api.moonshot.ai`. Grok uses `api.grok.com`.
+- Connect tests the key before storing it. Test can check a typed key without saving it. Save does not store a typed AI key. Refresh models caches the last list and never runs when Settings opens.
+- AI keys are stored encrypted, shown only as a mask, and managed with `devartutils.aisettings`. Failed Settings saves do not keep AI or Cloudflare secrets in the session or password fields.
+- The daily AI limit, default 20, reserves a slot before each provider request and blocks new calls if the usage ledger is unavailable. Test, Refresh models and Explain findings report the same provider error categories. Failed calls are logged without the API key, prompt, response body or provider error message.
+- Explain findings is optional, uses `devartutils.aiexplain`, and never runs when an analysis page opens. It returns observations and recommendations from the stored snapshot. Rules still decide the analysis.
+- Search Console explanations keep query text redacted when query storage is off. A stored explanation is bound to the analysis run, payload hash and prompt version. A stale snapshot or an older prompt marks it not current.
+- Explain findings sends stored cleaned findings. It does not send the independent site name or host fields. Stored Search Console page URLs and the Cloudflare zone name can still identify the site. Query text is sent only when query storage is on.
+- A new explanation is rejected when a required field is incomplete, invalid or too long. The previous valid explanation stays in place. Comparison text such as percentages and positions is kept.
+- The AI provider connection lives in the shared `lib_devartai` library. Package uninstall removes that library by the installed element `devartai`.
+- The analysis prompt orders confirmed findings by supplied severity, likely impact and evidence strength. Combined analysis texts describe stored Cloudflare security events.
+
+### Cache, Cloudflare and Google
+
+- Cache rule publish, unpublish, save and delete require Cache Rules permission or the matching core action. `core.manage` alone cannot mutate rules.
+- Enabled cache rules use stable `priority ASC, id ASC` order. TTL, SWR and SIE are whole seconds from 0 to 31536000. Bulk publish or unpublish invalidates the runtime rule cache after a partial store failure.
+- Responses that already declare no-cache, max-age=0, s-maxage=0 or Vary: Cookie fail closed to no-store. CSRF inspection exceptions and unreadable bodies also fail closed. CSRF HTML inspection is skipped when the request is already not publicly cacheable.
+- CSRF token detection reads exact `name` and `value` attributes, including quoted attributes that contain `>`.
+- Joomla Clean Cache treats a cache-controller `clean()` result of `false` as a failure and continues with the remaining groups. Clean Cache keeps the current secret administrator query so a hidden `/administrator` URL still completes the purge.
+- Deep clean keeps the purge lock, reports partial or failed results, and stops at a time or file budget.
+- Google Analytics OAuth access tokens are stored encrypted. Replacing or removing the Google JSON also clears cached Search Console tokens. Package update removes leftover plaintext Google Analytics OAuth token JSON files from cache.
+- Outbound HTTP uses `Joomla\Http\HttpFactory`, sends an explicit User-Agent, and applies Joomla proxy settings when a proxy is enabled. The proxy password is never logged.
+- Dashboard RSS keeps the last valid feed after a remote error or invalid XML, and shares a deadline with other dashboard remote calls.
+
+### Permissions, Settings and administrator messages
+
+- Saving Joomla component Options updates suite component permissions and keeps the exact stored suite component settings. Settings warns when the DevArt Utils Options plugin is disabled.
+- robots.txt, ads.txt and .htaccess views require `core.admin` on DevArt Tools. Tools grants still open the hub and ordinary diagnostics.
+- `.htaccess`, `robots.txt`, `ads.txt`, Favicon install, Asset Repair and Orphan Images stay `core.admin` only.
+- Administrator Cloudflare, Clean Cache, Settings, cache-rule save, rules import and delete messages are translated. Technical exception text stays in the Joomla log.
+- ACL Diagnostics user, group, component and asset suffix filters apply to the permission report.
+- Tools instructions describe Google Analytics setup and Search Console setup, including the shared service account JSON.
+
+### Administrator tools, Asset Repair and Orphan Images
+
+- `.htaccess` save and restore stop without changing the live file when the required backup cannot be created. The editor warns about Apache vs nginx and can restore the newest timestamped backup.
+- Asset Repair can delete finished jobs older than 90 days. Active, paused and recovery jobs stay, and the latest analysis and latest orphan repair jobs are always kept. Action Log entries include the acting user account link. A healthy screen hides the real repair queue button and shows the preflight reason when that button is disabled.
+- Orphan Images adds a `core.admin` scan with selectable sources, pause, resume, cancel, CLI, CSV export, unused galleries, missing references, duplicates and filename variants. The scan is read-only until an administrator quarantines files.
+- Orphan Images can quarantine and restore no-reference files after a complete scan with every available source and the generic database sweep. Permanent delete is available after 30 days, with recheck and confirmation. An administrator can skip the retention wait with a warning. There is no automatic delete.
+- Orphan Images scan, progress, inventory, template CSS, gallery references, quarantine storage and uninstall were hardened so a large site scan can finish, keep case-distinct filenames, and keep quarantined files outside the web root.
+
+### Platform
+
+- Administrator layouts load from the fixed administrator component path. Section styles and the cache rule form scripts load through WebAssetManager.
+- Remaining PHP files declare `strict_types=1`. Database queries set row limits on the query object. Administrator views load model data with `getModel()`. Cache rule save and delete throw translated or generic exceptions.
+- Unused legacy component entry files are removed on package update. Schema markers keep Maintenance Database aligned with the package version.
+
+## 1.3.6 — 2026-12-16
+
+- Absolute administrator form/JS URLs for Clean Cache and Utils admin forms (custom admin entry paths without `index.php`)
+- Diagnostics live-probe hardening (`live_site` path preserved for subdirectory installs; purge-host allowlist only — never request Host; notice when no trusted base; no redirects; URL/port cap; POST + CSRF); IPv6 literal host normalization
+- GZIP CSRF re-scan size bounds with fail-closed no-store when the body cannot be inspected (decode failure, missing gzdecode, or compressed body over the scan limit)
+- Package update preserves deliberately disabled plugins
+- Auto-clean bulk state change uses batched stub/category queries; PurgeLog cleanup once per request; ParamsHelper memo
+- `.htaccess` unique timestamped backups (keep 5; no same-second overwrite)
+- Settings warns when stored Cloudflare credentials cannot be decrypted
+- DatabaseInterface / getInput / getLanguage / strict_types hardening on com_devartutils admin src
+- Replace deprecated `$db->getQuery(true)` with `$db->createQuery()` across the suite
+
+## 1.3.5 — 2026-12-13
+
+- Relicensed first-party code to GNU GPL version 3 or later (`GPL-3.0-or-later`)
+- Ship the full GPL-3.0 license text in the repository, package ZIP, and every inner extension ZIP
+- Administrator dashboard hubs for GitHub, JED and Demo (open in a new browser tab)
+- Dashboard note inviting ratings on JED and a star on GitHub
+- GitHub repository and update/changelog URLs renamed from `joomla-devart-utils` to `devart-utils`
+- Installer migrates the package update site to the new GitHub URL and keeps a single `#__update_sites` row for `pkg_devartutils`
+- SQL update markers `1.3.4.sql` and `1.3.5.sql` so Maintenance Database matches the manifest version
+
 ## Template 1.1.0 — 2026-08-04
 
 - Restored generic documentation placeholders for new product bootstrap.
@@ -11,6 +106,23 @@
 
 Product change history for bootstrapped repositories begins below this template
 section.
+
+## 1.3.4 — 2026-10-28
+
+### Added
+
+- Administrator module **DevArt Shortcuts** (`mod_devartutils_shortcuts`): Joomla-style quickicon grid for a fixed allowlist of DevArt admin screens (Comments, Article Tools subs, News/Slider/Widgets/RSS/Elements lists, Forms Submissions, Live Blogs, Polls, GA Realtime, Galleries, Events, Business, Video, Documents)
+- Per-button optional custom title; missing/disabled target components render as grayed tiles
+- Module installs published on the administrator Home quickicon position (`icon`, same as System / 3rd Party / Notifications); configuration is module params only (not Utils Tools)
+
+### Fixed
+
+- Empty shortcut list no longer makes the module invisible on Administrator Home (Atum `well` chrome hides modules with empty content); show a configure hint instead
+- Saved shortcut buttons now render on Home (Joomla Registry returns nested subform rows as objects; they were previously skipped)
+- News/Slider/Widgets/RSS/Elements shortcuts open a specific Item ID (edit screen), not the admin list
+- Comments shortcut shows a pending-approval badge, uses the Home Notifications `danger` colour when count > 0, and links to the pending filter
+- Shortcut links use administrator Route without xhtml double-encoding (broken &amp; sent users back to Home)
+- News shortcut uses existing `icon-file-alt`; pending Comments count uses core `quickicon-amount` (not nested in icon font size)
 
 ## 1.3.3 — 2026-10-08
 
