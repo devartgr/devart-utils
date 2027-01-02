@@ -10,7 +10,7 @@ This guide is the minimum contract for a DevArt product that uses the shared AI 
 
 ```xml
 <libraryversions>
-    <library element="devartai" version="1.4.1" />
+    <library element="devartai" version="1.4.2" />
 </libraryversions>
 <devartai-consumer>1</devartai-consumer>
 ```
@@ -48,6 +48,31 @@ $client->complete($system, $user, [
 ]);
 ```
 
+If the new options are absent, completion behaviour stays the same as 1.4.1.
+
+Optional completion fields:
+
+- `web_search`: request provider web search. The call fails closed when the model does not support search, or when the result has no citations.
+- `images`: a list of `{bytes, mime}` entries. Filesystem paths are rejected.
+
+## Capabilities, search and images
+
+```php
+$client->capabilities();
+$client->search($system, $user);
+$client->generateImage($prompt, ['model' => $imageModel]);
+$client->editImage($prompt, ['bytes' => $bytes, 'mime' => 'image/png'], ['model' => $imageModel]);
+$client->imageModels();
+```
+
+Search returns `text`, `citations[{title,url}]`, `sources` and `searched`.
+
+Image methods return `bytes` and `mime`. The library does not write files under `images/`.
+
+A custom model without known capabilities keeps text only. Search, vision and image stay closed.
+
+One administrator action counts as one daily-limit unit. Extra provider HTTP requests are written to the call log.
+
 ## Missing library
 
 If `lib_devartai` is not installed, disable only the AI function. The rest of the product continues. Do not invent a second provider client.
@@ -61,6 +86,22 @@ If `lib_devartai` is not installed, disable only the AI function. The rest of th
 - If the dependency check fails, stop the uninstall.
 - Apply and verify keep-library protection in package preflight. The later uninstall hook cannot veto Joomla.
 
+## Released versions are frozen
+
+One library version means one ZIP.
+
+- A library version is provisional until the DevArt Utils release that ships it is published. Other products must not vendor a provisional version.
+- When that release is published, add the version and the SHA-256 of its `lib_devartai_v{version}.zip` to `scripts/lib-devartai-releases.json`. Never change or remove an entry.
+- The build fails when a recorded version produces a different ZIP, even if no earlier ZIP is left in `builds/`.
+- Any library change after that needs a new library version. The library version does not have to match the suite version.
+- Consuming products vendor only a ZIP whose SHA-256 is recorded in that file.
+
+The install guard compares version numbers only, so this rule is what keeps two different libraries from sharing one number.
+
 ## Build reuse
 
 A later product or Utils patch may reuse an existing verified `lib_devartai_v{version}.zip` when the version, checksum and contents match. Changed library source without a version bump must fail the build.
+
+## HTTP transport
+
+The library sends requests with the cURL transport only. A host without the PHP cURL extension gets a failed request, because only cURL can stop an oversized response while it downloads.
