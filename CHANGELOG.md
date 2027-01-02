@@ -1,5 +1,63 @@
 # Changelog
 
+## 1.4.2 — 2027-01-02
+
+The largest update of DevArt Utils since 1.4.1: safer page caching, a new leftover shortcode cleaner, protected settings and credentials, clearer AI explanations and many fixes found by independent code reviews.
+
+### New
+
+- Leftover shortcode finder and cleaner in DevArt Tools: search article and module text, preview, then delete or replace leftover plugin shortcodes, with optional restore copies.
+- Used-shortcode inventory with counts, progress bar, pause, resume and cancel.
+- Shared AI library: provider web search with citations, vision input, image generation and editing, and per-model capability flags.
+- Restore of any kept .htaccess backup, up to 1 MB.
+- Unclear shortcode matches are left for manual review, including when a matching name's opening uses another form, and a field that mixes a recognised tag with an ambiguous tag and a closing tag stays unchanged.
+- An unchecked item stays unchanged and does not block Apply for the other items.
+
+### Clearer screens
+
+- Explain findings answers in plain language: whether action is needed, up to three points with why they matter and what to do, and one limit.
+- Google Analytics, Search Console and Combined pages show the dates of each reporting period.
+- Orphan Images lists every file that quarantine skipped, with the reason, 50 per page.
+- The dashboard warns when debug headers are enabled.
+
+### Security and privacy
+
+- Guest pages with a system message, HTTP authentication or an unexpected cache plugin error are sent as no-store.
+- Cache rule changes now require the Utils rules permission or Super User; the create, edit, edit state and delete permissions alone no longer allow them.
+- Settings are never overwritten when they cannot be read, and a replaced key, token or Google file takes over only after the save.
+- Concurrent settings changes no longer revert each other.
+- External requests are size limited while they download, and require the PHP cURL extension.
+- Export and delete actions send no token in the URL, and CSV exports are protected against formula cells.
+- Google Analytics cache files cannot be read over HTTP, and Search Console query text stays out of stored explanations when query storage is off.
+
+### Cache and Cloudflare
+
+- Auto clean also covers frontend edits, Featured changes, category saves and batch moves.
+- Clean Cache uses the configured cache path and never follows symlinked cache folders.
+- Cache rules match paths more strictly; invalid rules are rejected and an empty match no longer matches every URL.
+- Public pages that only carry the Joomla CSRF token option stay cacheable, and form detection is more accurate and faster on large pages.
+- Scheduled URL purge removes duplicates before its limit and reports what it skipped.
+
+### Maintenance tools
+
+- Orphan Images keeps paths with spaces or punctuation, reads quoted YAML paths, and marks changed or unverified scans as incomplete.
+- Quarantine items that need manual review show both file locations and safe, confirmed actions.
+- Asset Repair handles resolvable dangling parents and blocks repair on a second root or a parent cycle.
+- Deleting a cache rule from its row no longer deletes other selected rules with it, and the enable and disable buttons in the rules list, refused in 1.4.1, now work.
+
+### AI reliability
+
+- A temporary provider overload (HTTP 503) is now retried automatically within the same time limit, following the wait the provider asks for.
+- One administrator action counts as one daily-limit unit; unsupported capabilities fail closed.
+
+### Upgrade notes
+
+- Requires Joomla 6.0+, PHP 8.3+ and the PHP cURL extension.
+- If a user group managed cache rules without the Utils rules permission, grant it that permission.
+- Explanations created with an earlier version are not shown; press Explain findings again.
+- Install or update using the full pkg_devartutils package only.
+- Other DevArt products must vendor only the verified built lib_devartai.zip.
+
 ## 1.4.1 — 2026-12-28
 
 ### Shared AI library

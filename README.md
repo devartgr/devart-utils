@@ -4,7 +4,7 @@ Joomla 6 administrator suite for cache control, Cloudflare integration, Google A
 
 ![Joomla](https://img.shields.io/badge/Joomla-6.x-blue)
 ![PHP](https://img.shields.io/badge/PHP-8.3%2B-green)
-![Release](https://img.shields.io/badge/Version-1.4.1-orange)
+![Release](https://img.shields.io/badge/Version-1.4.2-orange)
 ![License](https://img.shields.io/badge/License-GPL--3.0--or--later-red)
 
 ---
@@ -30,13 +30,26 @@ https://github.com/devartgr/devart-utils
 
 ---
 
+## Version 1.4.2
+
+The largest update of DevArt Utils since 1.4.1: safer page caching, a new leftover shortcode cleaner, protected settings and credentials, clearer AI explanations and many fixes found by independent code reviews.
+
+- **New:** leftover shortcode finder and cleaner in DevArt Tools: search article and module text, preview, then delete or replace leftover plugin shortcodes, with optional restore copies; used-shortcode inventory with counts, progress bar, pause, resume and cancel; shared AI library: provider web search with citations, vision input, image generation and editing, and per-model capability flags.
+- **Clearer screens:** Explain findings answers in plain language: whether action is needed, up to three points with why they matter and what to do, and one limit; Google Analytics, Search Console and Combined pages show the dates of each reporting period; Orphan Images lists every file that quarantine skipped, with the reason, 50 per page.
+- **Security and privacy:** guest pages with a system message, HTTP authentication or an unexpected cache plugin error are sent as no-store; cache rule changes now require the Utils rules permission or Super User; the create, edit, edit state and delete permissions alone no longer allow them; settings are never overwritten when they cannot be read, and a replaced key, token or Google file takes over only after the save.
+- **Cache and Cloudflare:** auto clean also covers frontend edits, Featured changes, category saves and batch moves; Clean Cache uses the configured cache path and never follows symlinked cache folders; cache rules match paths more strictly; invalid rules are rejected and an empty match no longer matches every URL.
+- **Maintenance tools:** Orphan Images keeps paths with spaces or punctuation, reads quoted YAML paths, and marks changed or unverified scans as incomplete; quarantine items that need manual review show both file locations and safe, confirmed actions; Asset Repair handles resolvable dangling parents and blocks repair on a second root or a parent cycle.
+- **AI reliability:** a temporary provider overload (HTTP 503) is now retried automatically within the same time limit, following the wait the provider asks for; one administrator action counts as one daily-limit unit; unsupported capabilities fail closed.
+
+The full list is in [CHANGELOG.md](CHANGELOG.md).
+
 ## Version 1.4.1
 
 DevArt Utils 1.4.1 prepares the shared `lib_devartai` library for other DevArt products. The library is product-neutral, keeps Joomla 6 support, records its own version, and is not removed on Utils uninstall while another installed DevArt product still needs it. Install and uninstall fail closed when the library state cannot be verified. Utils keeps its own AI settings, keys, daily limit and usage ledger. Integration rules are in `docs/lib-devartai-integration.md`.
 
 ## Version 1.4.0
 
-DevArt Utils 1.4.0 is the previous public release for Joomla 6 / PHP 8.3+. It contains every suite change after the published 1.3.6 package.
+DevArt Utils 1.4.0 is an earlier public release for Joomla 6 / PHP 8.3+. It contains every suite change after the published 1.3.6 package.
 
 ### AI Explain findings
 
@@ -52,6 +65,7 @@ See `CHANGELOG.md` for the full public changelog.
 
 - Joomla 6.0+
 - PHP 8.3.0+ on the web server
+- PHP cURL extension (for Cloudflare, Google, AI providers, diagnostics and the news feed)
 - PHP 8.3+ CLI for validation and build scripts
 
 No Joomla 3/4/5 compatibility. No PHP 7.x or PHP 8.0–8.2 compatibility.
